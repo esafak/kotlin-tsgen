@@ -26,11 +26,6 @@ overrides:
   # Remove when the upstream dependency chain resolves 6.16.0+ without an
   # override.
   qs: 6.17.1
-  # GHSA-8r9p-f939-6h3c / CVE-2026-111755, GHSA-q3jh-wrc6-jgq8 /
-  # CVE-2026-111756 and GHSA-mrwp-f3q8-3g9p: 1.16.0 and 1.16.1 are affected,
-  # so 1.16.2 is the first patched release. Remove when the upstream
-  # dependency chain resolves 1.16.2+ without an override.
-  'follow-redirects@<1.16.2': '>=1.16.2'
   # GHSA-4528-x5fx-h6hg: joi 18.3.0 is affected; 18.3.1 is patched. This
   # override crosses the ^17 range from @docusaurus/types. Remove when that
   # dependency chain no longer needs an override.
@@ -49,16 +44,28 @@ overrides:
   # Remove when the Docusaurus/cssnano dependency chain no longer requires
   # 6.x and resolves patched versions (7.1.6+) without an override.
   # Tracked in #68.
-  'postcss-selector-parser@<7.1.6': '7.1.8'
-  # GHSA-27r3-jxmh-p828: body-parser 1.x before 1.20.9 is affected (DoS via
-  # trailing bytes after a compressed request body), reachable via
-  # @docusaurus/core -> webpack-dev-server -> express@4 -> body-parser.
-  # The chain is Express 4, so the fix stays in the 1.x line; 1.20.9 is the
-  # latest 1.x. body-parser 2.x is the Express 5 engine (needs >=2.4.0 for
-  # this advisory), so a '>=1.20.9' range would cross a major and pull
-  # content-type@2.x / iconv-lite@0.7.x into a 1.x consumer. Scoped to <1.20.9
-  # so a future legitimate 2.x consumer is not forced back; a 2.0.0-2.3.x
-  # consumer would still be caught by the audit (that range is also in the
-  # advisory). Remove when the upstream chain resolves 1.20.9+ without an
-  # override.
-  'body-parser@<1.20.9': '1.20.9'
+  'postcss-selector-parser@<7.1.6': '7.2.1'
+  # GHSA-ghv9-86vm-4v8m / CVE-2026-137199: cross-spawn before 7.1.0 allows
+  # command injection on Windows when spawning batch files, reachable via
+  # @docusaurus/core -> execa@5. Remove when the upstream chain resolves
+  # 7.1.0+ without an override.
+  'cross-spawn@<7.1.0': '7.1.0'
+  # GHSA-c4gv-fww2-jp3r, GHSA-v36f-rjg3-3v46, GHSA-9g4r-f5gq-qjrr,
+  # GHSA-7487-9gcw-9w8w, GHSA-v674-7268-hvqh and GHSA-j7r2-xppq-m353:
+  # websocket-driver before 0.8.2 has DoS and message-corruption flaws,
+  # reachable via webpack-dev-server -> sockjs -> faye-websocket. 0.8.3 is
+  # the latest 0.8.x. Remove when the upstream chain resolves 0.8.2+
+  # without an override.
+  'websocket-driver@<0.8.2': '0.8.3'
+  # GHSA-37g9-w4hg-h9qr: ws memory exhaustion via unbounded automatic pong
+  # responses. The 7.x line needs >=7.5.14 (via webpack-bundle-analyzer)
+  # and the 8.x line needs >=8.23.0 (via webpack-dev-server). Scoped so a
+  # 7.x consumer is not forced across a major. Remove when the upstream
+  # chains resolve patched versions without overrides.
+  'ws@>=7.0.0 <7.5.14': '7.5.14'
+  'ws@>=8.0.0 <8.23.0': '8.23.0'
+  # GHSA-hvp5-3mrg-q5hg: http-proxy-middleware before 2.0.12 allows an
+  # unauthenticated gateway crash via an Upgrade request outside pathFilter
+  # followed by a TCP RST, reachable via webpack-dev-server. Remove when
+  # the upstream chain resolves 2.0.12+ without an override.
+  'http-proxy-middleware@<2.0.12': '2.0.12'

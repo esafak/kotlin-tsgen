@@ -189,7 +189,7 @@ class PnpmAuditTest :
 
     test("reads the overrides of the repository workspace file") {
       val pins = PnpmAudit.pinsIn(File("../site/pnpm-workspace.yaml").readText(), "workspace")
-      pins.keys.contains("follow-redirects") shouldBe true
-      (pins.getValue("follow-redirects").line > 0) shouldBe true
+      pins.keys.contains("qs") shouldBe true
+      (pins.getValue("qs").line > 0) shouldBe true
     }
   })
