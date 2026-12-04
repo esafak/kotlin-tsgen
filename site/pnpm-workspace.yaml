@@ -60,4 +60,4 @@ overrides:
   # unauthenticated gateway crash via an Upgrade request outside pathFilter
   # followed by a TCP RST, reachable via webpack-dev-server. Remove when
   # the upstream chain resolves 2.0.12+ without an override.
-  'http-proxy-middleware@<2.0.12': '2.0.12'
+  'http-proxy-middleware@<2.0.12': '4.2.2'
