@@ -37,11 +37,19 @@ overrides:
   # Remove when the upstream dependency chain resolves patched versions
   # (2.1.2+) without an override.
   'tinypool@<2.1.2': '2.2.0'
-  # GHSA-ghv9-86vm-4v8m / CVE-2026-137199: cross-spawn before 7.1.0 allows
-  # command injection on Windows when spawning batch files, reachable via
-  # @docusaurus/core -> execa@5. Remove when the upstream chain resolves
-  # 7.1.0+ without an override.
-  'cross-spawn@<7.1.0': '7.1.0'
+  # GHSA-ghv9-86vm-4v8m / CVE-2026-137199 and GHSA-w3gc-668g-rf8f /
+  # CVE-2026-137197: cross-spawn before 7.1.1 allows command injection on
+  # Windows when spawning batch files, reachable via @docusaurus/core ->
+  # execa@5. 7.1.0 patched escaping for detected batch files, but detection
+  # could be bypassed when the command was not a plain program name or path.
+  # Remove when the upstream chain resolves 7.1.1+ without an override.
+  'cross-spawn@<7.1.1': '7.1.1'
+  # GHSA-6jpm-p5cq-9q44 / CVE-2026-140012: terser before 5.51.3 leaks an
+  # input sourcemap's sourcesContent into its output even with
+  # includeSources: false, reachable via the site's webpack build. The 4.x
+  # line is patched at 4.8.2, but this tree uses 5.x. Remove when the upstream
+  # chain resolves 5.51.3+ without an override.
+  'terser@<5.51.3': '5.51.3'
   # GHSA-c4gv-fww2-jp3r, GHSA-v36f-rjg3-3v46, GHSA-9g4r-f5gq-qjrr,
   # GHSA-7487-9gcw-9w8w, GHSA-v674-7268-hvqh and GHSA-j7r2-xppq-m353:
   # websocket-driver before 0.8.2 has DoS and message-corruption flaws,

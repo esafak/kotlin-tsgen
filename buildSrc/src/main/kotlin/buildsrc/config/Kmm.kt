@@ -26,8 +26,12 @@ fun Project.relocateKotlinJsStore() {
       // GHSA-qj8w-gfj5-8c6v, GHSA-5c6j-r48x-rmvq, GHSA-m5mm-p8h7-m29v
       resolution("serialize-javascript", "7.1.4")
       resolution("glob", "14.0.6") // GHSA-qxr8-q827-836c / CVE-2026-137196
-      resolution("minimatch", "11.0.8") // GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75
-      resolution("cross-spawn", "7.1.0") // GHSA-ghv9-86vm-4v8m / CVE-2026-137199
+      // 11.0.10 is the first release patched for all three advisories.
+      // GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75, GHSA-3924-r96c-gp9w
+      resolution("minimatch", "11.0.10")
+      // 7.1.1 also covers GHSA-w3gc-668g-rf8f / CVE-2026-137197, where 7.1.0
+      // still allowed command injection for non-plain Windows commands.
+      resolution("cross-spawn", "7.1.1") // GHSA-ghv9-86vm-4v8m / CVE-2026-137199
       resolution("terser", "5.51.3") // GHSA-6jpm-p5cq-9q44
       resolution("webpack", "5.104.1") // GHSA-8fgc-7cc6-rx7x, GHSA-38r7-794h-5758
       // GHSA-8r9p-f939-6h3c, GHSA-q3jh-wrc6-jgq8, GHSA-mrwp-f3q8-3g9p: the last
