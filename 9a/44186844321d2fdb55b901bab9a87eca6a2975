@@ -1,0 +1,21 @@
+gradle/kotlin-js-store/yarn.lock
+  s_be9f70bfa8d39e::t_a3c65da63eda8a 372-375,714-717
+site/pnpm-lock.yaml
+  s_be9f70bfa8d39e::t_8b6016c4145acc 180-181,2635-2636,5226-5227,9070,9484,9846,9856,10756,12109,12118
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9a44186844321d2fdb55b901bab9a87eca6a2975",
+  "prompts": {},
+  "sessions": {
+    "s_be9f70bfa8d39e": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_dbc5f06b5ffeVm4KkUvj7j3nd0",
+        "model": "hy4-flash"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
