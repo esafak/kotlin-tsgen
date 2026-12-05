@@ -49,7 +49,7 @@ overrides:
   # includeSources: false, reachable via the site's webpack build. The 4.x
   # line is patched at 4.8.2, but this tree uses 5.x. Remove when the upstream
   # chain resolves 5.51.3+ without an override.
-  'terser@<5.51.3': '5.51.3'
+  'terser@<5.51.3': '5.51.4'
   # GHSA-c4gv-fww2-jp3r, GHSA-v36f-rjg3-3v46, GHSA-9g4r-f5gq-qjrr,
   # GHSA-7487-9gcw-9w8w, GHSA-v674-7268-hvqh and GHSA-j7r2-xppq-m353:
   # websocket-driver before 0.8.2 has DoS and message-corruption flaws,
