@@ -63,7 +63,7 @@ overrides:
   # 7.x consumer is not forced across a major. Remove when the upstream
   # chains resolve patched versions without overrides.
   'ws@>=7.0.0 <7.5.14': '8.23.0'
-  'ws@>=8.0.0 <8.23.0': '8.23.0'
+  'ws@>=8.0.0 <8.23.0': '8.23.1'
   # GHSA-hvp5-3mrg-q5hg: http-proxy-middleware before 2.0.12 allows an
   # unauthenticated gateway crash via an Upgrade request outside pathFilter
   # followed by a TCP RST, reachable via webpack-dev-server. Remove when
