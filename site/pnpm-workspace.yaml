@@ -46,8 +46,10 @@ overrides:
   # Keep this override on v7: @docusaurus/core and @docusaurus/utils
   # use execa@5, which calls cross-spawn's private _parse API. v8 is
   # ESM-only with named exports and removes _parse.
-  # TODO(v8): Revisit when Docusaurus no longer pulls in an execa version
-  # that depends on the v7 API.
+  # TODO(v8): Lift only after this site upgrades off Docusaurus 3.10.2 and the
+  # lockfile resolves a patched cross-spawn without this override. The execa
+  # removal is merged upstream (meta/docusaurus#13259) but not in the 3.x line.
+  # Then drop this override and the renovate.json cross-spawn rule together.
   'cross-spawn@<7.1.1': '7.1.2'
   # GHSA-6jpm-p5cq-9q44 / CVE-2026-140012: terser before 5.51.3 leaks an
   # input sourcemap's sourcesContent into its output even with

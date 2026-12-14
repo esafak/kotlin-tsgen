@@ -57,6 +57,12 @@
       "allowedVersions": ">=1.20.9 <2.0.0 || >=2.4.0"
     },
     {
+      "description": "TODO(v8): hold cross-spawn on v7 while Docusaurus pulls execa@5 (v8 removes its private _parse API); remove this rule with the site/pnpm-workspace.yaml override only after the site upgrades off 3.10.2 and the lockfile resolves patched cross-spawn without it",
+      "matchManagers": ["npm"],
+      "matchPackageNames": ["/^cross-spawn/"],
+      "allowedVersions": "7.x"
+    },
+    {
       "description": "auto-merge all but major releases",
       "matchUpdateTypes": [
         "minor",
