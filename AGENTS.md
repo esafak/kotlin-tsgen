@@ -30,4 +30,5 @@
 * Resolve a dependency advisory by moving to a patched version, even across a major version. Only ignore an advisory when upstream has no patched release, and say so in the ignore entry.
 * Keep the documentation site's dependencies free of unaccepted high or critical advisories: `:site:check` runs `pnpm audit --audit-level=high`, so a new advisory fails the build. Fix it with a version, not with an ignore entry.
 * Keep the Kotlin/JS dependencies free of unaccepted advisories: the `yarnAudit` task checks the tree against the registry's advisory endpoint, so a new advisory fails the build. Fix it with a version, not with an ignore entry.
+* When adding a site pnpm override or Kotlin/JS Yarn resolution for an advisory, first test removing each existing one: remove it only if the upstream chain resolves a patched version without it and any documented removal conditions are met (see the header in `site/pnpm-workspace.yaml` and the comment in `buildSrc/src/main/kotlin/buildsrc/config/Kmm.kt`).
 * Keep the `hk.pkl` package version on the same major as the `hk` version in `mise.toml`: a mismatch makes the config unloadable, and every linter silently stops running.
