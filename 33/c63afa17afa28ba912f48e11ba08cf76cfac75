@@ -1,0 +1,19 @@
+site/pnpm-lock.yaml
+  s_c93a730b27c5fe::t_520ca2f43dc62d 4972-4973,4976-4977,5745,5767,5778,5787,6281,6420,6938,8767,9152,10959,11190,11886,11888,11890,12337
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "33c63afa17afa28ba912f48e11ba08cf76cfac75",
+  "prompts": {},
+  "sessions": {
+    "s_c93a730b27c5fe": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d7fc372e3ffeMloHa6JVj4S1kL",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
