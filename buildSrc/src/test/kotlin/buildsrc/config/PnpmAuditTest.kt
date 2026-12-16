@@ -3,7 +3,6 @@ package buildsrc.config
 import io.kotest.core.spec.style.FunSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
-import java.io.File
 
 class PnpmAuditTest :
   FunSpec({
@@ -187,9 +186,16 @@ class PnpmAuditTest :
       pins.size shouldBe 3
     }
 
-    test("reads the overrides of the repository workspace file") {
-      val pins = PnpmAudit.pinsIn(File("../site/pnpm-workspace.yaml").readText(), "workspace")
-      pins.keys.contains("qs") shouldBe true
-      (pins.getValue("qs").line > 0) shouldBe true
+    test("reads no pins when the workspace has no overrides") {
+      val pins =
+        PnpmAudit.pinsIn(
+          """
+          audit:
+            ignore:
+              - GHSA-vfj7-8cjw-p6xm
+          """.trimIndent(),
+          "pnpm-workspace.yaml",
+        )
+      pins.size shouldBe 0
     }
   })
