@@ -1,0 +1,14 @@
+buildSrc/src/test/kotlin/buildsrc/config/PnpmAuditTest.kt
+  h_ea91e2db23540f 189-199
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "3971bb7f1ab8264d6ce8909bff7609e38baf2e88",
+  "prompts": {},
+  "humans": {
+    "h_ea91e2db23540f": {
+      "author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
