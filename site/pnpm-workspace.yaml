@@ -16,7 +16,7 @@ overrides:
   # GHSA-qj8w-gfj5-8c6v / CVE-2026-34043 and GHSA-m5mm-p8h7-m29v.
   # copy-webpack-plugin -> serialize-javascript; remove when the upstream
   # dependency chain resolves 7.1.4+ without an override.
-  serialize-javascript: 7.1.4
+  serialize-javascript: 7.1.5
   # GHSA-w5hq-g745-h8pq / CVE-2026-41907. webpack-dev-server -> sockjs ->
   # uuid; remove when the upstream dependency chain resolves 14.0.0+ without
   # an override.
