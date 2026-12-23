@@ -9,18 +9,6 @@ audit:
     # only through deeply nested glob patterns, which the site's build-time
     # dependencies do not take from user input.
     - GHSA-vfj7-8cjw-p6xm
-    # Owner-approved exception (2026-12-23):
-    # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr: domutils before 4.1.0 allows
-    # excessive CPU use in removeSubsets() and getFeed() on deeply nested or
-    # wide documents. A patched domutils exists (4.1.0+), but no chain here
-    # can take it: forcing domutils 4 breaks css-select 5 and cheerio-select
-    # 2.1 (both use domutils' removed isTag helper), and css-select 7 breaks
-    # cheerio-select 2.1 (it imports css-select's _compileToken); Docusaurus
-    # 4 is canary-only. Time-bounded: remove this exception when the upstream
-    # chains (via a Docusaurus upgrade) resolve domutils 4.1.0+ unaided.
-    # Until then the exposure is build-time only, over the site's own documents.
-    - GHSA-42h4-gpjh-8xhf
-    - GHSA-67qx-9g9r-35qr
 
 overrides:
   # When adding an override, first try unpinning stale overrides above;
@@ -80,3 +68,19 @@ overrides:
   # Remove when the upstream dependency chains resolve 8.1.1+ without an
   # override.
   'parse5@<8.1.1': '8.1.1'
+  # GHSA-pvqx-4ghw-x6gp, GHSA-5pwf-qwq7-cwxj, GHSA-f3vc-4w2g-4762,
+  # GHSA-qx47-vpjg-465w, GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr: domutils
+  # before 4.1.0 allows stack overflows and excessive CPU use on deeply nested
+  # or wide documents (find/findAll/findOne/getElementById, text extraction,
+  # position comparison, removeSubsets(), getFeed()), reachable via
+  # cheerio-select, css-select (4.x/5.x), htmlparser2 (6.x/8.x), cheerio and
+  # renderkid. No chain here resolves domutils 4.1.0+ yet. domutils 4 removed
+  # the isTag type guard (now exported by domhandler), which css-select and
+  # cheerio-select still consume via domutils, so the patchedDependencies
+  # entry below re-exports isTag from domhandler inside domutils 4.1.2.
+  # Remove this override and that patch together when the upstream chains
+  # (via a Docusaurus upgrade) resolve domutils 4.1.0+ unaided.
+  'domutils@<4.1.0': '4.1.2'
+
+patchedDependencies:
+  domutils@4.1.2: patches/domutils@4.1.2.patch
