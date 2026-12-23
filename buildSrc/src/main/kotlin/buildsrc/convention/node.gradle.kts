@@ -9,7 +9,7 @@ val rootGradleDir: Directory = rootProject.layout.projectDirectory.dir(".gradle"
 
 node {
   download.set(true)
-  version.set("26.13.1")
+  version.set("26.15.0")
 
   distBaseUrl.set(null as String?) // declared in settings.gradle.kts
 
