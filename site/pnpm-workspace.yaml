@@ -9,6 +9,18 @@ audit:
     # only through deeply nested glob patterns, which the site's build-time
     # dependencies do not take from user input.
     - GHSA-vfj7-8cjw-p6xm
+    # Owner-approved exception (2026-12-23):
+    # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr: domutils before 4.1.0 allows
+    # excessive CPU use in removeSubsets() and getFeed() on deeply nested or
+    # wide documents. A patched domutils exists (4.1.0+), but no chain here
+    # can take it: forcing domutils 4 breaks css-select 5 and cheerio-select
+    # 2.1 (both use domutils' removed isTag helper), and css-select 7 breaks
+    # cheerio-select 2.1 (it imports css-select's _compileToken); Docusaurus
+    # 4 is canary-only. Time-bounded: remove this exception when the upstream
+    # chains (via a Docusaurus upgrade) resolve domutils 4.1.0+ unaided.
+    # Until then the exposure is build-time only, over the site's own documents.
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr
 
 overrides:
   # When adding an override, first try unpinning stale overrides above;
@@ -61,3 +73,10 @@ overrides:
   # ESM. Remove when the upstream chain resolves 8.1.0+ without an
   # override.
   'css-what@<8.1.0': '8.1.0'
+  # GHSA-wp8c-jm64-5g84 / CVE-2026-133245: parse5 7.0.0 before 8.1.1 throws
+  # an uncaught RangeError on two consecutive low surrogates, reachable via
+  # cheerio@1.0.0-rc.12 (pinned by @docusaurus/plugin-content-blog 3.10.2,
+  # parse5 ^7.0.0) and hast-util-raw 9.1.0 via rehype-raw (parse5 ^7.0.0).
+  # Remove when the upstream dependency chains resolve 8.1.1+ without an
+  # override.
+  'parse5@<8.1.1': '8.1.1'
