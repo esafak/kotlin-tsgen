@@ -9,7 +9,7 @@ audit:
     # only through deeply nested glob patterns, which the site's build-time
     # dependencies do not take from user input.
     - GHSA-vfj7-8cjw-p6xm
-    # Owner-approved exception (2026-12-23), reviewed on esafak/kotlin-tsgen#122:
+    # Owner-approved exception (2026-12-23):
     # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr: domutils before 4.1.0 allows
     # excessive CPU use in removeSubsets() and getFeed() on deeply nested or
     # wide documents. A patched domutils exists (4.1.0+), but no chain here
