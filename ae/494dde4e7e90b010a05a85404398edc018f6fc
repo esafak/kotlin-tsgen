@@ -1,0 +1,23 @@
+site/patches/domutils@4.1.2.patch
+  s_21b8af98a5516e::t_fa83eed6ac35a9 1-18
+site/pnpm-lock.yaml
+  s_21b8af98a5516e::t_d2dc5c4a3145f0 192-195,2875-2878,2882-2885,2894-2896,2898-2900,8968,8975,9190,9198,9377-9382,9385-9386,9395,9397,9399,9401-9403,9939,9946
+site/pnpm-workspace.yaml
+  s_21b8af98a5516e::t_60ea0fadf3871b 71-86
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ae494dde4e7e90b010a05a85404398edc018f6fc",
+  "prompts": {},
+  "sessions": {
+    "s_21b8af98a5516e": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d5f48381bffdDiwYCQtZRsIWxn",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
