@@ -9,6 +9,16 @@ audit:
     # only through deeply nested glob patterns, which the site's build-time
     # dependencies do not take from user input.
     - GHSA-vfj7-8cjw-p6xm
+    # GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr: domutils before 4.1.0 allows
+    # excessive CPU use in removeSubsets() and getFeed() on deeply nested or
+    # wide documents. A patched domutils exists (4.1.0+), but no chain here
+    # can take it: forcing domutils 4 breaks css-select 5 (its adapter helpers
+    # were removed), and css-select 7 breaks cheerio-select 2.1 (it imports
+    # css-select's _compileToken). Remove when the upstream chains (via a
+    # Docusaurus upgrade) resolve domutils 4.1.0+ without an ignore. Until
+    # then the exposure is build-time only, over the site's own documents.
+    - GHSA-42h4-gpjh-8xhf
+    - GHSA-67qx-9g9r-35qr
 
 overrides:
   # When adding an override, first try unpinning stale overrides above;
