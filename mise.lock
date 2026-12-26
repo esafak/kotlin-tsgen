@@ -68,43 +68,50 @@ checksum = "sha256:636bdc13dc649ddc7d5921c5c7d23cca6e44fd19d662b45cc9c02135a6c96
 url = "https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5%2B8/OpenJDK25U-jdk_x64_windows_hotspot_25.0.5_8.zip"
 
 [[tools.ktlint]]
-version = "1.8.0"
+version = "2.0.0"
 backend = "aqua:pinterest/ktlint"
 
 [tools.ktlint."platforms.linux-arm64"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.linux-arm64-musl"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.linux-x64"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.linux-x64-musl"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.macos-arm64"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.macos-x64"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [tools.ktlint."platforms.windows-x64"]
-checksum = "sha256:3722801dd119b96a2fbeda0b9d66f173994f249998c87bcf2274b51977aa8f77"
-url = "https://github.com/ktlint/ktlint/releases/download/1.8.0/ktlint-1.8.0.zip"
-url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/316074523"
+checksum = "sha256:e3d007d6140127f5323a9c8ddc619ce95ababab3868f87998371cef75ee3b1f6"
+checksum_source = "mise-versions"
+url = "https://github.com/ktlint/ktlint/releases/download/2.0.0/ktlint-2.0.0.zip"
+url_api = "https://api.github.com/repos/ktlint/ktlint/releases/assets/847004919"
 
 [[tools.node]]
 version = "26.13.1"

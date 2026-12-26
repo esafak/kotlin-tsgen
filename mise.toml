@@ -6,7 +6,7 @@ java = "temurin-25"
 node = "26.13.1"
 pnpm = "12.23.0"
 hk = "2.16.0"
-ktlint = "1.8.0"
+ktlint = "2.0.0"
 
 [tasks.test]
 description = "Run the same checks as CI"
