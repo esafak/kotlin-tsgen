@@ -4,11 +4,42 @@ allowBuilds:
 
 audit:
   ignore:
-    # GHSA-vfj7-8cjw-p6xm: braces 3.0.3 is the latest release, so no patched
-    # version exists. It is a stack-exhaustion denial of service reachable
-    # only through deeply nested glob patterns, which the site's build-time
-    # dependencies do not take from user input.
-    - GHSA-vfj7-8cjw-p6xm
+    # Muted: CVE-2026-162110 (GHSA-8hjf-fpv2-qp3w) and CVE-2026-162103
+    # (GHSA-fqqw-8w82-9whr) — npm html-minifier-terser <= 8.0.0, resolved
+    # 6.1.0 (via html-webpack-plugin) and 7.2.0 (via @docusaurus/core
+    # 3.10.2) in site/pnpm-lock.yaml. No Dependabot alerts exist for
+    # either advisory (checked 2026-12-30), so nothing to dismiss.
+    # Upstream: https://github.com/terser/html-minifier-terser/issues/252
+    # (open; the DoS) — the reporter stopped filing new terser-fork
+    # reports (https://github.com/terser/html-minifier-terser/issues/253);
+    # fixes merged only in the separate html-minifier package
+    # (https://github.com/j9t/html-minifier/pull/48 and
+    # https://github.com/j9t/html-minifier/pull/55), with no patched
+    # html-minifier-terser release.
+    # Update attempted: none possible — the latest html-minifier-terser
+    # release (8.0.0, 2026-12-26) is still in the vulnerable range and
+    # both advisories list no first patched version; @docusaurus/core
+    # is already at its latest release (3.10.2).
+    # Why tolerable: the minifier runs only at site build time —
+    # including PR CI, which builds contributor-controlled docs — and
+    # is never shipped or exposed as a production service, so the
+    # worst case is a wasted or distorted docs build job (both flaws
+    # need crafted input; upstream's workaround is limiting untrusted
+    # input size). Site publishing runs only from version tags.
+    # Remove when: every site dependency path (@docusaurus/core and
+    # html-webpack-plugin resolve html-minifier-terser separately)
+    # resolves a patched version (> 8.0.0) or no longer resolves an
+    # affected package — a patched release alone does not change the
+    # lockfile. Recheck by: 2027-03-30.
+    - GHSA-8hjf-fpv2-qp3w
+    # GHSA-fqqw-8w82-9whr: CVE-2026-162103 (template injection through
+    # escaped delimiters) — html-minifier-terser <= 8.0.0 has no patched
+    # release (latest 8.0.0 is still vulnerable; fix exists only in the
+    # separate html-minifier package). Build-time-only exposure in site
+    # builds, incl. PR CI; not shipped. Remove when all site dependency
+    # paths resolve patched versions or drop the package. Recheck by:
+    # 2027-03-30.
+    - GHSA-fqqw-8w82-9whr
 
 overrides:
   # When adding an override, first try unpinning stale overrides above;
