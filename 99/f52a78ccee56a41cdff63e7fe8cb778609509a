@@ -1,0 +1,19 @@
+site/pnpm-workspace.yaml
+  s_36ad447714db7c::t_f5b092e3443898 7-42
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "99f52a78ccee56a41cdff63e7fe8cb778609509a",
+  "prompts": {},
+  "sessions": {
+    "s_36ad447714db7c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d3ca3900bffed4O1ZVl3o1veqr",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
