@@ -26,9 +26,11 @@ fun Project.relocateKotlinJsStore() {
       // GHSA-qj8w-gfj5-8c6v, GHSA-5c6j-r48x-rmvq, GHSA-m5mm-p8h7-m29v
       resolution("serialize-javascript", "7.1.4")
       resolution("glob", "14.0.6") // GHSA-qxr8-q827-836c / CVE-2026-137196
-      // 11.0.10 is the first release patched for all three advisories.
-      // GHSA-cf2h-pxjq-68xw, GHSA-hqmv-qgp3-jx75, GHSA-3924-r96c-gp9w
-      resolution("minimatch", "11.0.10")
+      // 11.0.25 is the first release patched for GHSA-p9q2-3w37-w9wr
+      // (CVE-2026-162207); it also covers GHSA-cf2h-pxjq-68xw,
+      // GHSA-hqmv-qgp3-jx75 and GHSA-3924-r96c-gp9w (patched by 11.0.10).
+      // Without this pin, yarn keeps minimatch@11.0.10 for ^11.0.5.
+      resolution("minimatch", "11.0.25")
       // 7.1.1 also covers GHSA-w3gc-668g-rf8f / CVE-2026-137197, where 7.1.0
       // still allowed command injection for non-plain Windows commands.
       resolution("cross-spawn", "7.1.1") // GHSA-ghv9-86vm-4v8m / CVE-2026-137199
