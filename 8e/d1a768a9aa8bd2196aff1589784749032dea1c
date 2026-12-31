@@ -1,0 +1,16 @@
+buildSrc/src/test/kotlin/buildsrc/config/AuditReportTest.kt
+  h_ea91e2db23540f 142,151-152,157-158
+buildSrc/src/test/kotlin/buildsrc/config/YarnAuditTest.kt
+  h_ea91e2db23540f 171
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8ed1a768a9aa8bd2196aff1589784749032dea1c",
+  "prompts": {},
+  "humans": {
+    "h_ea91e2db23540f": {
+      "author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
