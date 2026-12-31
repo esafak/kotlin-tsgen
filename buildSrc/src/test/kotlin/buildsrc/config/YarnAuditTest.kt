@@ -168,7 +168,6 @@ class YarnAuditTest :
         source.lines().count { !it.trimStart().startsWith("//") && it.contains("resolution(") }
       // A pin the parser misses would report an advisory without its owner.
       pins.size shouldBe calls
-      pins.keys.contains("follow-redirects") shouldBe true
-      (pins.getValue("follow-redirects").line > 0) shouldBe true
+      pins.values.all { it.line > 0 } shouldBe true
     }
   })

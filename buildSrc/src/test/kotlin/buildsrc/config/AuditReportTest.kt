@@ -139,6 +139,7 @@ class AuditReportTest :
     test("the repository pins parse into annotations the diff can show") {
       val source = File("../buildSrc/src/main/kotlin/buildsrc/config/Kmm.kt").readText()
       val pins = YarnAudit.pinsIn(source, "buildSrc/src/main/kotlin/buildsrc/config/Kmm.kt")
+      val entry = pins.entries.first()
       val pinned =
         AuditOutcome(
           kind = "yarn",
@@ -147,13 +148,13 @@ class AuditReportTest :
           findings =
           listOf(
             finding.copy(
-              packageName = "follow-redirects",
-              pin = pins.getValue("follow-redirects"),
+              packageName = entry.key,
+              pin = entry.value,
             ),
           ),
         )
       AuditReport.commands(pinned).single() shouldContain
-        "file=buildSrc/src/main/kotlin/buildsrc/config/Kmm.kt,line="
-      pins.getValue("follow-redirects").version?.isNotBlank() shouldBe true
+        "file=buildSrc/src/main/kotlin/buildsrc/config/Kmm.kt,line=${entry.value.line},"
+      entry.value.version?.isNotBlank() shouldBe true
     }
   })

@@ -175,15 +175,17 @@ overrides:
   # Remove this override and that patch together when the upstream chains
   # (via a Docusaurus upgrade) resolve domutils 4.1.0+ unaided.
   'domutils@<4.1.0': '4.1.2'
-  # GHSA-w7p6-25gg-jppr / CVE-2026-162252 and GHSA-rx28-c24h-x234 /
-  # CVE-2026-162253: ws before 8.23.2 (8.x line), reachable via
+  # GHSA-25qv-j4h4-x525 / CVE-2026-162251 and GHSA-8862-65x6-997w /
+  # CVE-2026-162250: ws before 8.23.4 (8.x line), reachable via
   # webpack-dev-server (ws ^8.18.0, dep of @docusaurus/core 3.10.2).
-  # Pinned to 8.23.2, the first patched 8.x release; the 7.x line
-  # (webpack-bundle-analyzer, ws ^7.3.1) already resolves patched
-  # 7.5.15 and is not matched by this range.
+  # Pinned to 8.23.4, the first patched 8.x release for both; it also
+  # covers GHSA-w7p6-25gg-jppr / CVE-2026-162252 and GHSA-rx28-c24h-x234 /
+  # CVE-2026-162253 (before 8.23.2). The 7.x line (via
+  # webpack-bundle-analyzer, ws ^7.3.1) resolves patched 7.5.16 in the
+  # lockfile after a plain update and is not matched by this range.
   # Remove when webpack-dev-server declares a ws range whose minimum
-  # is 8.23.2 or higher.
-  'ws@>=8.0.0 <8.23.2': '8.23.2'
+  # is 8.23.4 or higher.
+  'ws@>=8.0.0 <8.23.4': '8.23.4'
 
 patchedDependencies:
   domutils@4.1.2: patches/domutils@4.1.2.patch
