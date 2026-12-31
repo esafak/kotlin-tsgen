@@ -27,7 +27,7 @@
     "prismjs-darcula-theme": "^1.0.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "sass": "^1.102.0",
+    "sass": "^2.0.0",
     "typescript": "^7.0.2"
   },
   "devDependencies": {
