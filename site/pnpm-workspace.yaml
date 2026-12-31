@@ -7,10 +7,9 @@ audit:
     # Muted: CVE-2026-162110 (GHSA-8hjf-fpv2-qp3w) and CVE-2026-162103
     # (GHSA-fqqw-8w82-9whr) — npm html-minifier-terser <= 8.0.0, resolved
     # 6.1.0 (via html-webpack-plugin) and 7.2.0 (via @docusaurus/core
-    # 3.10.2) in site/pnpm-lock.yaml. Dependabot alert (still open):
-    # https://github.com/esafak/kotlin-tsgen/security/dependabot/112 —
-    # to be dismissed pointing at this entry once the current pull
-    # request lands.
+    # 3.10.2) in site/pnpm-lock.yaml. Dependabot alert (dismissed as
+    # tolerable_risk, pointing at this entry):
+    # https://github.com/esafak/kotlin-tsgen/security/dependabot/112
     # Upstream: https://github.com/terser/html-minifier-terser/issues/252
     # (open; the DoS) — the reporter stopped filing new terser-fork
     # reports (https://github.com/terser/html-minifier-terser/issues/253);
@@ -40,7 +39,7 @@ audit:
     # separate html-minifier package). Build-time-only exposure in site
     # builds, incl. PR CI; not shipped. Remove when all site dependency
     # paths resolve patched versions or drop the package. Recheck by:
-    # 2027-03-30. Dependabot alert (still open; dismissal pending):
+    # 2027-03-30. Dependabot alert (dismissed as tolerable_risk, pointing here):
     # https://github.com/esafak/kotlin-tsgen/security/dependabot/117
     - GHSA-fqqw-8w82-9whr
     # GHSA-xj2w-hgmw-33h3: CVE-2026-162104 (CSS/JS escapes in attribute
@@ -50,7 +49,7 @@ audit:
     # Build-time-only exposure in site builds, incl. PR CI; not shipped.
     # Remove when all site dependency paths resolve patched versions
     # or drop the package. Recheck by: 2027-03-30. Dependabot alert
-    # (still open; dismissal pending):
+    # (dismissed as tolerable_risk, pointing here):
     # https://github.com/esafak/kotlin-tsgen/security/dependabot/116
     - GHSA-xj2w-hgmw-33h3
     # GHSA-xwg2-h89f-j6f4: CVE-2026-162106 (default ignoreCustomFragments
@@ -60,7 +59,7 @@ audit:
     # Build-time-only exposure in site builds, incl. PR CI; not shipped.
     # Remove when all site dependency paths resolve patched versions
     # or drop the package. Recheck by: 2027-03-30. Dependabot alert
-    # (still open; dismissal pending):
+    # (dismissed as tolerable_risk, pointing here):
     # https://github.com/esafak/kotlin-tsgen/security/dependabot/115
     - GHSA-xwg2-h89f-j6f4
     # GHSA-8qm5-hj8f-2jcg: CVE-2026-162107 (XSS through malformed markup)
@@ -70,7 +69,7 @@ audit:
     # Build-time-only exposure in site builds, incl. PR CI; not shipped.
     # Remove when all site dependency paths resolve patched versions
     # or drop the package. Recheck by: 2027-03-30. Dependabot alert
-    # (still open; dismissal pending):
+    # (dismissed as tolerable_risk, pointing here):
     # https://github.com/esafak/kotlin-tsgen/security/dependabot/114
     - GHSA-8qm5-hj8f-2jcg
     # GHSA-rhj3-8v7v-9x9v: CVE-2026-162109 (XSS through noscript/
@@ -80,7 +79,7 @@ audit:
     # Build-time-only exposure in site builds, incl. PR CI; not shipped.
     # Remove when all site dependency paths resolve patched versions
     # or drop the package. Recheck by: 2027-03-30. Dependabot alert
-    # (still open; dismissal pending):
+    # (dismissed as tolerable_risk, pointing here):
     # https://github.com/esafak/kotlin-tsgen/security/dependabot/113
     - GHSA-rhj3-8v7v-9x9v
     # GHSA-w94h-pxwq-2r67: CVE-2026-162111 (XSS through processScripts
@@ -90,7 +89,7 @@ audit:
     # Build-time-only exposure in site builds, incl. PR CI; not shipped.
     # Remove when all site dependency paths resolve patched versions
     # or drop the package. Recheck by: 2027-03-30. Dependabot alert
-    # (still open; dismissal pending):
+    # (dismissed as tolerable_risk, pointing here):
     # https://github.com/esafak/kotlin-tsgen/security/dependabot/110
     - GHSA-w94h-pxwq-2r67
     # GHSA-64vc-xmc6-68xc: CVE-2026-162112 (minifyURLs origin confusion)
@@ -101,7 +100,7 @@ audit:
     # Build-time-only exposure in site builds, incl. PR CI; not shipped.
     # Remove when all site dependency paths resolve patched versions
     # or drop the package. Recheck by: 2027-03-30. Dependabot alert
-    # (still open; dismissal pending):
+    # (dismissed as tolerable_risk, pointing here):
     # https://github.com/esafak/kotlin-tsgen/security/dependabot/111
     - GHSA-64vc-xmc6-68xc
 
