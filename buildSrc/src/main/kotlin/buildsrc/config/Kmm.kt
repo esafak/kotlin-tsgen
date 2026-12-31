@@ -25,7 +25,23 @@ fun Project.relocateKotlinJsStore() {
       // Keep this aligned with the documentation site's patched pin.
       // GHSA-qj8w-gfj5-8c6v, GHSA-5c6j-r48x-rmvq, GHSA-m5mm-p8h7-m29v
       resolution("serialize-javascript", "7.1.4")
-      resolution("glob", "14.0.6") // GHSA-qxr8-q827-836c / CVE-2026-137196
+      // 15.0.5 is the first release patched for GHSA-ph72-6qx5-m2gq
+      // (CVE-2026-162270; affects >= 10.4.0, <= 15.0.4). The 14.x line
+      // ended at 14.0.9, so it cannot patch this one. 15.0.5
+      // also covers GHSA-c2rc-mfgr-7g6v (CVE-2026-162274, patched by
+      // 14.0.9/15.0.3), GHSA-hp5p-9wvv-f553 (CVE-2026-162277, patched
+      // by 14.0.8/15.0.1) and GHSA-qxr8-q827-836c (CVE-2026-137196),
+      // which the previous 14.0.6 pin covered. Without this pin, yarn
+      // resolves glob 10.5.0 for mocha's ^10.4.5. Remove when the
+      // upstream graph requires a patched version naturally.
+      resolution("glob", "15.0.5")
+      // GHSA-2xrw-5p2q-h55j / CVE-2026-162278: js-yaml 4.x before 4.3.3
+      // (the 3.x line is patched separately by 3.15.3 and is not
+      // resolved here), reachable via mocha@11.7.6 (js-yaml ^4.1.0).
+      // Without this pin,
+      // yarn keeps 4.3.2. Remove when the upstream graph resolves
+      // 4.3.3+ without a pin.
+      resolution("js-yaml", "4.3.3")
       // 11.0.25 is the first release patched for GHSA-p9q2-3w37-w9wr
       // (CVE-2026-162207); it also covers GHSA-cf2h-pxjq-68xw,
       // GHSA-hqmv-qgp3-jx75 and GHSA-3924-r96c-gp9w (patched by 11.0.10).

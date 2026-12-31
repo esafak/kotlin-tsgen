@@ -7,8 +7,10 @@ audit:
     # Muted: CVE-2026-162110 (GHSA-8hjf-fpv2-qp3w) and CVE-2026-162103
     # (GHSA-fqqw-8w82-9whr) — npm html-minifier-terser <= 8.0.0, resolved
     # 6.1.0 (via html-webpack-plugin) and 7.2.0 (via @docusaurus/core
-    # 3.10.2) in site/pnpm-lock.yaml. No Dependabot alerts exist for
-    # either advisory (checked 2026-12-30), so nothing to dismiss.
+    # 3.10.2) in site/pnpm-lock.yaml. Dependabot alert (still open):
+    # https://github.com/esafak/kotlin-tsgen/security/dependabot/112 —
+    # to be dismissed pointing at this entry once the current pull
+    # request lands.
     # Upstream: https://github.com/terser/html-minifier-terser/issues/252
     # (open; the DoS) — the reporter stopped filing new terser-fork
     # reports (https://github.com/terser/html-minifier-terser/issues/253);
@@ -38,8 +40,70 @@ audit:
     # separate html-minifier package). Build-time-only exposure in site
     # builds, incl. PR CI; not shipped. Remove when all site dependency
     # paths resolve patched versions or drop the package. Recheck by:
-    # 2027-03-30.
+    # 2027-03-30. Dependabot alert (still open; dismissal pending):
+    # https://github.com/esafak/kotlin-tsgen/security/dependabot/117
     - GHSA-fqqw-8w82-9whr
+    # GHSA-xj2w-hgmw-33h3: CVE-2026-162104 (CSS/JS escapes in attribute
+    # values) — html-minifier-terser <= 8.0.0 has no patched release
+    # (latest 8.0.0 is still vulnerable; fix exists only in the
+    # separate html-minifier package, j9t/html-minifier#54).
+    # Build-time-only exposure in site builds, incl. PR CI; not shipped.
+    # Remove when all site dependency paths resolve patched versions
+    # or drop the package. Recheck by: 2027-03-30. Dependabot alert
+    # (still open; dismissal pending):
+    # https://github.com/esafak/kotlin-tsgen/security/dependabot/116
+    - GHSA-xj2w-hgmw-33h3
+    # GHSA-xwg2-h89f-j6f4: CVE-2026-162106 (default ignoreCustomFragments
+    # XSS) — html-minifier-terser >= 5.0.0, <= 8.0.0 has no patched release
+    # (latest 8.0.0 is still vulnerable; fix exists only in the
+    # separate html-minifier package, j9t/html-minifier#52).
+    # Build-time-only exposure in site builds, incl. PR CI; not shipped.
+    # Remove when all site dependency paths resolve patched versions
+    # or drop the package. Recheck by: 2027-03-30. Dependabot alert
+    # (still open; dismissal pending):
+    # https://github.com/esafak/kotlin-tsgen/security/dependabot/115
+    - GHSA-xwg2-h89f-j6f4
+    # GHSA-8qm5-hj8f-2jcg: CVE-2026-162107 (XSS through malformed markup)
+    # — html-minifier-terser <= 8.0.0 has no patched release (latest
+    # 8.0.0 is still vulnerable; fix exists only in the separate
+    # html-minifier package, j9t/html-minifier#48).
+    # Build-time-only exposure in site builds, incl. PR CI; not shipped.
+    # Remove when all site dependency paths resolve patched versions
+    # or drop the package. Recheck by: 2027-03-30. Dependabot alert
+    # (still open; dismissal pending):
+    # https://github.com/esafak/kotlin-tsgen/security/dependabot/114
+    - GHSA-8qm5-hj8f-2jcg
+    # GHSA-rhj3-8v7v-9x9v: CVE-2026-162109 (XSS through noscript/
+    # noframes/noembed content) — html-minifier-terser <= 8.0.0 has no
+    # patched release (latest 8.0.0 is still vulnerable; fix exists
+    # only in the separate html-minifier package, j9t/html-minifier#48).
+    # Build-time-only exposure in site builds, incl. PR CI; not shipped.
+    # Remove when all site dependency paths resolve patched versions
+    # or drop the package. Recheck by: 2027-03-30. Dependabot alert
+    # (still open; dismissal pending):
+    # https://github.com/esafak/kotlin-tsgen/security/dependabot/113
+    - GHSA-rhj3-8v7v-9x9v
+    # GHSA-w94h-pxwq-2r67: CVE-2026-162111 (XSS through processScripts
+    # templates) — html-minifier-terser <= 8.0.0 has no patched release
+    # (latest 8.0.0 is still vulnerable; fix exists only in the
+    # separate html-minifier package, j9t/html-minifier#47).
+    # Build-time-only exposure in site builds, incl. PR CI; not shipped.
+    # Remove when all site dependency paths resolve patched versions
+    # or drop the package. Recheck by: 2027-03-30. Dependabot alert
+    # (still open; dismissal pending):
+    # https://github.com/esafak/kotlin-tsgen/security/dependabot/110
+    - GHSA-w94h-pxwq-2r67
+    # GHSA-64vc-xmc6-68xc: CVE-2026-162112 (minifyURLs origin confusion)
+    # — html-minifier-terser <= 8.0.0 has no patched release (latest
+    # 8.0.0 is still vulnerable; fix exists only in the separate
+    # html-minifier package, j9t/html-minifier#46; the terser fork's
+    # own fix, terser/html-minifier-terser#260, is still open).
+    # Build-time-only exposure in site builds, incl. PR CI; not shipped.
+    # Remove when all site dependency paths resolve patched versions
+    # or drop the package. Recheck by: 2027-03-30. Dependabot alert
+    # (still open; dismissal pending):
+    # https://github.com/esafak/kotlin-tsgen/security/dependabot/111
+    - GHSA-64vc-xmc6-68xc
 
 overrides:
   # When adding an override, first try unpinning stale overrides above;
@@ -112,6 +176,15 @@ overrides:
   # Remove this override and that patch together when the upstream chains
   # (via a Docusaurus upgrade) resolve domutils 4.1.0+ unaided.
   'domutils@<4.1.0': '4.1.2'
+  # GHSA-w7p6-25gg-jppr / CVE-2026-162252 and GHSA-rx28-c24h-x234 /
+  # CVE-2026-162253: ws before 8.23.2 (8.x line), reachable via
+  # webpack-dev-server (ws ^8.18.0, dep of @docusaurus/core 3.10.2).
+  # Pinned to 8.23.2, the first patched 8.x release; the 7.x line
+  # (webpack-bundle-analyzer, ws ^7.3.1) already resolves patched
+  # 7.5.15 and is not matched by this range.
+  # Remove when webpack-dev-server declares a ws range whose minimum
+  # is 8.23.2 or higher.
+  'ws@>=8.0.0 <8.23.2': '8.23.2'
 
 patchedDependencies:
   domutils@4.1.2: patches/domutils@4.1.2.patch
