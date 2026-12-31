@@ -1,0 +1,21 @@
+gradle/kotlin-js-store/yarn.lock
+  s_4b00180955830b::t_3554aea6a6e187 532-535,537-538,635-638,708,806-809
+site/pnpm-lock.yaml
+  s_4b00180955830b::t_54cdad11f46652 193,3589-3590,5561-5562,5599,7143,7758,7796,9124,10172,12464,12566
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "2cf47387bb8653dc2e95798e92855b9d57b6e3c6",
+  "prompts": {},
+  "sessions": {
+    "s_4b00180955830b": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d36f955b0ffeDef7ba2gb3A5Ag",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
