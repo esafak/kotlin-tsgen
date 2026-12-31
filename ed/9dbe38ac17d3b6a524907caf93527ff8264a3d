@@ -1,0 +1,19 @@
+gradle/kotlin-js-store/yarn.lock
+  s_8f5677d096eff2::t_0da125635a0fb6 49,54,207-211,361,397-400,415,614,638,670-673,683-691,862,872-881,977-980,1000-1003,1030-1033,1035-1038,1045,1049-1050,1054-1056,1060-1061
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "ed9dbe38ac17d3b6a524907caf93527ff8264a3d",
+  "prompts": {},
+  "sessions": {
+    "s_8f5677d096eff2": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d363cad2cffeKqA0J9r5S4E8xW",
+        "model": "muse-ember-1.1"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
